@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CricketCounter Elite Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="overlay"></div>
+    <div class="app-container">
+        <header>
+            <span class="live-badge">● LIVE</span>
+            <h1>CRICKET ELITE</h1>
+        </header>
+        
+        <div class="setup-box" id="setupBox">
+            <input type="text" id="team1Input" placeholder="Team 1 Name">
+            <input type="text" id="team2Input" placeholder="Team 2 Name">
+            <button class="toss-btn" onclick="startMatch()">🪙 START MATCH</button>
+        </div>
+
+        <div class="match-info">
+            <h2 id="matchTitle">Ready to Play</h2>
+            <div class="innings-pill" id="inningsLabel">Innings 1</div>
+        </div>
+
+        <div class="scoreboard-card">
+            <div class="main-score" id="totalScore">0 / 0</div>
+            <div class="stats-row">
+                <p>OVERS: <span id="oversDisplay">0.0</span></p>
+                <p id="targetRow" style="display:none;">TARGET: <span id="targetDisplay">0</span></p>
+            </div>
+            <div class="recent-balls" id="recentBalls">
+                </div>
+            <div class="run-rate-box">
+                <span>CRR: <b id="crrDisplay">0.00</b></span>
+                <span id="prrRow">PROJ: <b id="prrDisplay">0</b></span>
+            </div>
+        </div>
+
+        <div class="button-grid">
+            <button class="run-btn" onclick="addRun(0)">0</button>
+            <button class="run-btn" onclick="addRun(1)">1</button>
+            <button class="run-btn" onclick="addRun(2)">2</button>
+            <button class="run-btn boundary" onclick="addRun(4)">4</button>
+            <button class="run-btn boundary" onclick="addRun(6)">6</button>
+            <button class="wicket-btn" onclick="addWicket()">WICKET</button>
+            <button class="extra-btn" onclick="addExtra('WD')">WD</button>
+            <button class="extra-btn" onclick="addExtra('NB')">NB</button>
+            <button class="share-btn" onclick="shareScore()">📤 SHARE SCORE</button>
+            <button class="reset-btn" onclick="saveAndReset()">SAVE & RESET</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+/* 1. BASE SETTINGS & BACKGROUND */
+body {
+    /* High-Quality Cricket Stadium Image */
+    background: #0f172a url('https://images.pexels.com/photos/3657154/pexels-photo-3657154.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2') no-repeat center center fixed;
+    background-size: cover;
+    font-family: 'Roboto', sans-serif;
+    color: white;
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
+    margin: 0; 
+    padding: 15px;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* 2. THE CINEMATIC OVERLAY (Crucial for reading text) */
+.overlay { 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(0, 0, 0, 0.9)); 
+    z-index: -1; 
+}
+
+/* 3. THE PREMIUM CONTAINER (Glassmorphism) */
+.app-container {
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px); /* Support for older browsers */
+    width: 100%; 
+    max-width: 400px; 
+    padding: 25px; 
+    border-radius: 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.9);
+    text-align: center; 
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* 4. HEADER & BADGES */
+header h1 { font-family: 'Bebas Neue', cursive; font-size: 2.5rem; margin: 10px 0; color: #fff; letter-spacing: 2px; }
+.live-badge { background: #ef4444; padding: 3px 10px; border-radius: 5px; font-size: 0.75rem; font-weight: bold; animation: blink 1.5s infinite; }
+@keyframes blink { 50% { opacity: 0.3; } }
+
+/* 5. SCOREBOARD CARD */
+.scoreboard-card { 
+    background: rgba(30, 41, 59, 0.6); 
+    padding: 20px; 
+    border-radius: 20px; 
+    margin: 20px 0; 
+    border-top: 3px solid #38bdf8;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.3);
+}
+.main-score { font-family: 'Bebas Neue'; font-size: 5.5rem; color: #38bdf8; line-height: 0.9; text-shadow: 0 0 20px rgba(56, 189, 248, 0.4); }
+.stats-row { display: flex; justify-content: space-around; font-weight: bold; margin: 15px 0; color: #94a3b8; font-size: 1.1rem; }
+.run-rate-box { font-size: 0.9rem; color: #facc15; display: flex; justify-content: center; gap: 20px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px;}
+
+/* 6. BALL TRACKER STYLING */
+.recent-balls { display: flex; gap: 8px; justify-content: center; margin: 15px 0; min-height: 35px; }
+.ball-circle { 
+    width: 32px; height: 32px; background: rgba(255,255,255,0.1); 
+    border-radius: 50%; display: flex; align-items: center; justify-content: center; 
+    font-weight: bold; font-size: 0.85rem; border: 1px solid rgba(255,255,255,0.2); 
+}
+.ball-4 { background: #facc15 !important; color: #000 !important; border: none; }
+.ball-6 { background: #38bdf8 !important; color: #000 !important; border: none; }
+.ball-W { background: #ef4444 !important; color: #fff !important; border: none; }
+
+/* 7. INTERACTIVE BUTTONS */
+.button-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px; }
+button { border: none; padding: 18px; border-radius: 12px; font-family: 'Bebas Neue'; font-size: 1.4rem; cursor: pointer; transition: transform 0.1s, filter 0.2s; }
+button:active { transform: scale(0.95); }
+
+.run-btn { background: #1e293b; color: white; border: 1px solid rgba(255,255,255,0.1); }
+.boundary { color: #facc15; border: 1px solid #facc15; }
+.wicket-btn { background: #ef4444; color: white; grid-column: span 2; }
+.extra-btn { background: #475569; color: white; font-size: 1.1rem; }
+.share-btn { background: #22c55e; color: white; grid-column: span 3; font-size: 1.1rem; margin-top: 5px; }
+.reset-btn { background: none; color: #64748b; grid-column: span 3; font-size: 0.8rem; text-decoration: underline; margin-top: 10px; }
+
+/* 8. TOSS / SETUP SECTION */
+.setup-box { margin-bottom: 20px; }
+.setup-box input { width: 85%; padding: 12px; margin: 5px 0; border-radius: 10px; border: 1px solid #334155; background: #0f172a; color: white; outline: none; }
+.toss-btn { background: #38bdf8; color: #0f172a; width: 93%; margin-top: 10px; box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3); }
+
+/* 9. INNINGS INDICATOR */
+.innings-pill { background: #38bdf8; color: #0f172a; display: inline-block; padding: 4px 15px; border-radius: 20px; font-weight: bold; font-size: 0.8rem; margin-top: 5px; }
